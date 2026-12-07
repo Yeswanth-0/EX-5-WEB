@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spice Garden Restaurant</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; color: #29231f; background: #fffaf4; }
+        header { background: #291b16; color: white; padding: 18px 7%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .brand { font-size: 23px; font-weight: bold; color: #f4c27a; letter-spacing: .5px; }
+        nav a { color: white; text-decoration: none; margin-left: 22px; font-size: 15px; }
+        nav a:hover { color: #f4c27a; }
+        .hero { min-height: 390px; padding: 85px 8%; display: flex; align-items: center; background: linear-gradient(90deg, rgba(25,15,10,.88), rgba(25,15,10,.25)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80') center/cover; color: white; }
+        .hero-content { max-width: 600px; }
+        .hero h1 { font-size: clamp(38px, 6vw, 62px); margin: 0 0 15px; }
+        .hero p { font-size: 18px; line-height: 1.6; }
+        .button { display: inline-block; margin-top: 12px; padding: 12px 21px; background: #c87936; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; }
+        .section { max-width: 1100px; margin: auto; padding: 48px 22px; }
+        .section h2 { text-align: center; color: #703b22; font-size: 30px; margin-top: 0; }
+        .intro { text-align: center; max-width: 720px; margin: auto; line-height: 1.8; color: #655b54; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-top: 30px; }
+        .feature, .menu-card { background: white; border: 1px solid #f0e3d6; border-radius: 9px; padding: 22px; box-shadow: 0 4px 14px #4b2c1710; }
+        .feature h3 { color: #9b542b; margin-top: 0; }
+        footer { text-align: center; background: #291b16; color: #eee; padding: 22px; margin-top: 30px; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+        .menu-card h3 { margin: 0 0 8px; color: #713d23; }
+        .price { color: #a85d2d; font-weight: bold; font-size: 18px; }
+        .category { color: #96745e; text-transform: uppercase; font-size: 12px; letter-spacing: 1px; }
+        form { max-width: 600px; margin: auto; }
+        label { display: block; margin: 14px 0 6px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 12px; border: 1px solid #d9c9bb; border-radius: 5px; font: inherit; }
+        textarea { min-height: 120px; resize: vertical; }
+        button { border: 0; cursor: pointer; font-size: 15px; }
+        .message { max-width: 600px; margin: 10px auto; padding: 12px; border-radius: 5px; background: #e7f6e9; color: #236331; }
+        .error { background: #fdeaea; color: #922b2b; }
+        @media(max-width: 600px) { header { justify-content: center; } nav a { margin: 0 8px; } .hero { min-height: 330px; } }
+    </style>
+</head>
+<body>
+<header>
+    <div class="brand">SPICE GARDEN</div>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'menu' %}">Menu</a>
+        <a href="{% url 'contact' %}">Contact</a>
+    </nav>
+</header>
+{% if messages %}
+    {% for message in messages %}
+        <div class="message {% if message.tags == 'error' %}error{% endif %}">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+{% block content %}{% endblock %}
+<footer>
+    <p>Spice Garden Restaurant | Fresh Food, Happy Moments</p>
+    <small>Open daily: 11:00 AM – 10:30 PM</small>
+</footer>
+</body>
+</html>
