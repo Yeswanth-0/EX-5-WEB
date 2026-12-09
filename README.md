@@ -58,7 +58,6 @@
     <p>Spice Garden Restaurant | Fresh Food, Happy Moments</p>
     <small>Open daily: 11:00 AM – 10:30 PM</small>
 </footer>
-'''
-  
 </body>
 </html>
+'''
