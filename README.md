@@ -82,3 +82,25 @@
 </section>
 {% endblock %}
 ```
+## home.html
+```
+{% extends "restaurant/base.html" %}
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Good Food.<br>Great Memories.</h1>
+        <p>Welcome to Spice Garden, where delicious flavors, fresh ingredients and warm hospitality come together.</p>
+        <a class="button" href="{% url 'menu' %}">Explore Our Menu</a>
+    </div>
+</section>
+<section class="section">
+    <h2>Welcome to Spice Garden</h2>
+    <p class="intro">Enjoy a wonderful dining experience with tasty dishes prepared using fresh ingredients. Whether you are meeting family or friends, we have something special for everyone.</p>
+    <div class="features">
+        <div class="feature"><h3>Fresh Ingredients</h3><p>We prepare our dishes with carefully selected fresh ingredients.</p></div>
+        <div class="feature"><h3>Delicious Menu</h3><p>Choose from a variety of starters, main courses, desserts and drinks.</p></div>
+        <div class="feature"><h3>Warm Hospitality</h3><p>Relax and enjoy friendly service in a comfortable atmosphere.</p></div>
+    </div>
+</section>
+{% endblock %}
+```
