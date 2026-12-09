@@ -104,3 +104,23 @@
 </section>
 {% endblock %}
 ```
+## menu.html
+```
+{% extends "restaurant/base.html" %}
+{% block content %}
+<section class="section">
+    <h2>Our Menu</h2>
+    <p class="intro">A selection of customer favorites made with care. Prices are displayed in Indian rupees.</p>
+    <div class="menu-grid">
+        {% for item in menu_items %}
+        <article class="menu-card">
+            <div class="category">{{ item.category }}</div>
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description }}</p>
+            <div class="price">{{ item.price }}</div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+```
