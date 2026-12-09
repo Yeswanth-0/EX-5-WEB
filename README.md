@@ -62,3 +62,23 @@
 </body>
 </html>
 ```
+## contact.html
+```
+{% extends "restaurant/base.html" %}
+{% block content %}
+<section class="section">
+    <h2>Contact Us</h2>
+    <p class="intro">Have a question or want to share your feedback? Send us a message.</p>
+    <form method="post">
+        {% csrf_token %}
+        <label for="name">Your Name</label>
+        <input id="name" name="name" type="text" placeholder="Enter your name" required>
+        <label for="email">Email Address</label>
+        <input id="email" name="email" type="email" placeholder="Enter your email" required>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Write your message" required></textarea>
+        <button class="button" type="submit">Send Message</button>
+    </form>
+</section>
+{% endblock %}
+```
